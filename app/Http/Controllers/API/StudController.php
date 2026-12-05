@@ -15,6 +15,7 @@ class StudController extends Controller
         ->where('first_name', 'LIKE', '%' . $searchTerm . '%')
         ->orWhere('last_name', 'LIKE', '%' . $searchTerm . '%')
         ->orWhere('other_names', 'LIKE', '%' . $searchTerm . '%')
+        ->orWhere('class', 'LIKE', '%' . $searchTerm . '%')
         ->latest()->get();
 
         return response()->json($stud);
@@ -28,7 +29,7 @@ class StudController extends Controller
             'other_names' => 'nullable|min:3',
             'class' => 'required|in:JSS1,JSS2,JSS3,SS1,SS2,SS3',
             'birth' => 'required',
-            'profile' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'profile' => 'image|mimes:jpg,jpeg,png|max:2048|required',
             'student_id' => 'required|unique:students|min:10'
         ], [
             'first_name.required' => 'First Name should not be empty',
@@ -38,8 +39,8 @@ class StudController extends Controller
             'other_names.min' => 'Name should not be less than 3 characters',
             'class.required' => 'Name of your class should not be empty',
             'birth.required' => 'Date of Birth should not be empty',
-            'profile.required' => 'Profile picture should not be empty',
             'profile.image' => 'Profile picture must be an image',
+            'profile.required' => 'Profile picture should not be empty',
             'profile.mimes' => 'Profile picture must be a jpg, jpeg, or png file',
             'profile.max' => 'Profile picture must not exceed 2MB',
             'student_id.required' => 'Student Id should not be empty',
@@ -47,7 +48,9 @@ class StudController extends Controller
             'student_id.min' => 'Student Id should not be less than 10 characters',
         ]);
 
-        $validated['profile'] = $request->file('profile')->store('Student_Profilepic', 'public');
+       if ($request->hasFile('profile')) {
+            $validated['profile'] = $request->file('profile')->store('Student_Profilepic', 'public');
+        }
 
         Student::create($validated);
 

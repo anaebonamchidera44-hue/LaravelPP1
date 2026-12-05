@@ -4,7 +4,10 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\gController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\userController;
+use App\Mail\WelcomeEmail;
 use App\Models\Blog;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 
@@ -15,6 +18,20 @@ use Illuminate\Support\Facades\Route;
 Route::get('/Register', function () {
     return view('register');
 });
+
+// Route::get('/mail', function () {
+//     return new WelcomeEmail; 
+// });
+
+Route::get('/mail', function(){
+    try{
+        Mail::to('anaebonamchidera800@gmail.com')->send(new WelcomeEmail);
+        Log::info('Email successfully sent');
+        return redirect()->back();
+    }catch(Exception $e){
+        Log::error('Error: '. $e->getMessage());
+    }
+})->name('welcome');
 
 // Route::get('/salvation',)
 

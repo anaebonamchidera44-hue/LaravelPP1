@@ -11,8 +11,8 @@ Route::get('/user', function (Request $request) {
 Route::controller(StudController::class)
 ->group(function(){
     Route::get('/', 'Api');
-    Route::post('/register', 'CreateApi');
+    Route::put('/register', 'CreateApi');
     Route::get('/edit/{id}', 'edit');
-    Route::post('/edit/{id}', 'update');
-    Route::post('delete/{id}', 'delete');
+    Route::put('/edit/{id}', 'update');
+    Route::delete('/delete/{id}', 'delete');
 });

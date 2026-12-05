@@ -10,8 +10,7 @@
 
     @section('nav')
 
-        <form class="flex gap-2 items-center justify-center w-full h-full" method="GET" action="/search">
-            @csrf
+        <form class="flex gap-2 items-center justify-center w-full h-full" method="GET" action="/">
             <input name="search" value="{{ old('search') }}" class="h-[50%] w-[50%] px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-slate-800">
 
             <button type="submit" class=" bg-slate-600 px-4 text-center hover:bg-slate-700 text-white font-medium py-1 rounded-lg transition cursor-pointer">
@@ -23,9 +22,13 @@
         <a href="/Register" class="text-sm text-center font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg py-1 px-2 transition">
             +Add New Student
         </a>
+
+        <a href="{{ route('welcome') }}" class="text-sm ml-4 text-center font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg py-1 px-2 transition">
+            Send Email
+        </a>
     @endsection
 
-    <div class="grid grid-cols-1 w-[80%] sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 w-[100%] sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
         @forelse ($stud as $student)
             <div class="bg-white h-fit w-full rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
